@@ -37,6 +37,8 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     links: [
       { label: 'Docs', href: '/docs' },
       { label: 'API', href: '/api' },
+      { label: 'GitHub', href: 'https://github.com/Zevforms/zevform', external: true },
+      { label: 'Self-hosting', href: 'https://github.com/Zevforms/zevform/blob/main/SELF_HOSTING.md', external: true },
       { label: 'FAQ', href: '/#faq' },
       { label: 'Updates', href: 'https://x.com/zevforms', external: true },
     ],

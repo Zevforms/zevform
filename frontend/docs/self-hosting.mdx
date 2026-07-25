@@ -1,0 +1,53 @@
+---
+title: Self-Hosting
+description: Run the full Zevform stack on your own infrastructure with Docker.
+---
+
+# Self-Hosting Zevform
+
+Zevform is **open source** under the [AGPL-3.0 license](https://github.com/Zevforms/zevform/blob/main/LICENSE). You can run the entire stack — PostgreSQL, the Go API, and the Next.js app — on your own infrastructure, free forever.
+
+## Quick start
+
+```bash
+git clone https://github.com/Zevforms/zevform.git
+cd zevform
+docker compose up -d
+```
+
+That's it. Database migrations run automatically on startup.
+
+- **App**: http://localhost:3000
+- **API**: http://localhost:8080 (health check at `/health`)
+
+## Prebuilt images
+
+Multi-arch (amd64 + arm64) Docker images are published to GitHub Container Registry on every release:
+
+```bash
+docker pull ghcr.io/zevforms/zevform-backend:latest
+docker pull ghcr.io/zevforms/zevform-frontend:latest
+```
+
+## Configuration
+
+Set these in a `.env` file next to `docker-compose.yml`. Defaults work for local evaluation; change these for production:
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `JWT_SECRET` | **Yes** | Long random string for signing auth tokens |
+| `APP_URL` | Yes | Public URL of the frontend |
+| `NEXT_PUBLIC_API_URL` | Yes | Public URL of the backend API (build-time) |
+| `ANTHROPIC_API_KEY` | For AI features | Claude API key for AI form generation & insights |
+| `ZEPTOMAIL_API_KEY` | For emails | Transactional email (SMTP fallback available) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | For Google OAuth | Social login |
+
+The full guide — production databases, TLS, scaling, updates — lives in [SELF_HOSTING.md](https://github.com/Zevforms/zevform/blob/main/SELF_HOSTING.md).
+
+## Contributing
+
+We welcome contributions! Check out:
+
+- [Contributing guide](https://github.com/Zevforms/zevform/blob/main/CONTRIBUTING.md)
+- [Good first issues](https://github.com/Zevforms/zevform/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- [Roadmap](https://github.com/Zevforms/zevform/blob/main/ROADMAP.md)

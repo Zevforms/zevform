@@ -124,7 +124,16 @@ export default function HomePage() {
           {/* Headline row */}
           <div className="grid lg:grid-cols-[1.4fr_1fr] items-end gap-10 pb-14">
             <div>
-              <Chip size="sm" className="mb-5">We are in beta</Chip>
+              <a
+                href="https://github.com/Zevforms/zevform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Chip size="sm" className="mb-5 hover:bg-default/60 transition-colors cursor-pointer">
+                  We&apos;re open source — star us on GitHub
+                </Chip>
+              </a>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold text-foreground leading-[1.05] tracking-tight">
                 Forms for humans.<br />
                 API for agents.
