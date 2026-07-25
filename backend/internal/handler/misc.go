@@ -1,9 +1,11 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"strings"
 	"time"
@@ -14,6 +16,33 @@ import (
 	"github.com/Zevform/zevform/backend/internal/model"
 	"github.com/Zevform/zevform/backend/internal/store"
 )
+
+// ssrfSafeClient blocks requests that resolve to private, loopback, or
+// link-local addresses so user-supplied webhook URLs cannot reach internal
+// services (e.g. cloud metadata endpoints).
+var ssrfSafeClient = &http.Client{
+	Timeout: 10 * time.Second,
+	Transport: &http.Transport{
+		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+			host, port, err := net.SplitHostPort(addr)
+			if err != nil {
+				return nil, err
+			}
+			ips, err := net.DefaultResolver.LookupIP(ctx, "ip", host)
+			if err != nil {
+				return nil, err
+			}
+			for _, ip := range ips {
+				if ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() ||
+					ip.IsLinkLocalMulticast() || ip.IsUnspecified() {
+					return nil, fmt.Errorf("webhook URL resolves to a disallowed address")
+				}
+			}
+			d := net.Dialer{Timeout: 10 * time.Second}
+			return d.DialContext(ctx, network, net.JoinHostPort(ips[0].String(), port))
+		},
+	},
+}
 
 type MiscHandler struct {
 	store    *store.Store
@@ -330,9 +359,15 @@ func (h *MiscHandler) WebhookTest(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	payload := fmt.Sprintf(`{"event":"test","form_id":"%s","form_title":"%s","test":true,"message":"This is a test webhook from Zevform"}`, req.FormID, req.FormTitle)
+	payloadBytes, _ := json.Marshal(map[string]interface{}{
+		"event":      "test",
+		"form_id":    req.FormID,
+		"form_title": req.FormTitle,
+		"test":       true,
+		"message":    "This is a test webhook from Zevform",
+	})
 
-	httpReq, err := http.NewRequest("POST", req.Webhook.URL, strings.NewReader(payload))
+	httpReq, err := http.NewRequest("POST", req.Webhook.URL, strings.NewReader(string(payloadBytes)))
 	if err != nil {
 		writeJSON(w, http.StatusOK, map[string]interface{}{"success": false, "error": "invalid URL"})
 		return
@@ -343,8 +378,7 @@ func (h *MiscHandler) WebhookTest(w http.ResponseWriter, r *http.Request) {
 		httpReq.Header.Set(k, v)
 	}
 
-	client := &http.Client{Timeout: 10 * time.Second}
-	resp, err := client.Do(httpReq)
+	resp, err := ssrfSafeClient.Do(httpReq)
 	if err != nil {
 		writeJSON(w, http.StatusOK, map[string]interface{}{"success": false, "error": err.Error()})
 		return

@@ -226,10 +226,16 @@ func (h *AuthHandler) GoogleCallback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Extract redirect URL from state
+	// Extract redirect URL from state — only allow same-origin targets to
+	// prevent open redirects that would leak tokens to attacker domains.
 	frontendRedirect := h.cfg.AppURL + "/auth/callback"
 	if parts := strings.SplitN(state, "|", 2); len(parts) == 2 {
-		frontendRedirect = parts[1]
+		if candidate, err := url.Parse(parts[1]); err == nil {
+			if app, err := url.Parse(h.cfg.AppURL); err == nil &&
+				candidate.Scheme == app.Scheme && candidate.Host == app.Host {
+				frontendRedirect = parts[1]
+			}
+		}
 	}
 
 	// Exchange code for tokens

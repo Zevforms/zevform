@@ -108,17 +108,25 @@ func (s *Service) sendSMTP(msg Message) error {
 		return fmt.Errorf("SMTP not configured")
 	}
 
-	from := fmt.Sprintf("%s <%s>", s.cfg.FromName, s.cfg.FromAddr)
+	// Strip CR/LF from header values to prevent SMTP header injection.
+	sanitize := strings.NewReplacer("\r", "", "\n", "").Replace
+
+	to := make([]string, 0, len(msg.To))
+	for _, t := range msg.To {
+		to = append(to, sanitize(t))
+	}
+
+	from := fmt.Sprintf("%s <%s>", sanitize(s.cfg.FromName), sanitize(s.cfg.FromAddr))
 	addr := fmt.Sprintf("%s:%d", s.cfg.Host, s.cfg.Port)
 
 	headers := make(map[string]string)
 	headers["From"] = from
-	headers["To"] = strings.Join(msg.To, ", ")
-	headers["Subject"] = msg.Subject
+	headers["To"] = strings.Join(to, ", ")
+	headers["Subject"] = sanitize(msg.Subject)
 	headers["MIME-Version"] = "1.0"
 	headers["Content-Type"] = `multipart/alternative; boundary="boundary42"`
 	if msg.ReplyTo != "" {
-		headers["Reply-To"] = msg.ReplyTo
+		headers["Reply-To"] = sanitize(msg.ReplyTo)
 	}
 
 	var body strings.Builder
@@ -146,10 +154,10 @@ func (s *Service) sendSMTP(msg Message) error {
 	auth := smtp.PlainAuth("", s.cfg.User, s.cfg.Pass, s.cfg.Host)
 
 	if s.cfg.Port == 587 {
-		return s.sendSTARTTLS(addr, auth, s.cfg.FromAddr, msg.To, []byte(body.String()))
+		return s.sendSTARTTLS(addr, auth, s.cfg.FromAddr, to, []byte(body.String()))
 	}
 
-	return smtp.SendMail(addr, auth, s.cfg.FromAddr, msg.To, []byte(body.String()))
+	return smtp.SendMail(addr, auth, s.cfg.FromAddr, to, []byte(body.String()))
 }
 
 func (s *Service) sendSTARTTLS(addr string, auth smtp.Auth, from string, to []string, msg []byte) error {
