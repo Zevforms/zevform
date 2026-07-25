@@ -9,10 +9,10 @@ ENV CENTRAL_LICENSE_KEY=$CENTRAL_LICENSE_KEY
 
 COPY package.json package-lock.json* yarn.lock* pnpm-lock.yaml* bun.lock* ./
 RUN \
-  if [ -f yarn.lock ]; then yarn install --frozen-lockfile; \
+  if [ -f bun.lock ]; then npm i -g bun && bun install --frozen-lockfile; \
+  elif [ -f yarn.lock ]; then yarn install --frozen-lockfile; \
   elif [ -f package-lock.json ]; then npm ci; \
   elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm install --frozen-lockfile; \
-  elif [ -f bun.lock ]; then npm i -g bun && bun install --frozen-lockfile; \
   else echo "No lockfile found." && exit 1; \
   fi
 
