@@ -7,18 +7,14 @@ WORKDIR /app
 ARG CENTRAL_LICENSE_KEY
 ENV CENTRAL_LICENSE_KEY=$CENTRAL_LICENSE_KEY
 
-COPY package.json package-lock.json* yarn.lock* pnpm-lock.yaml* bun.lock* ./
-RUN \
-  if [ -f bun.lock ]; then npm i -g bun && bun install --frozen-lockfile; \
-  elif [ -f yarn.lock ]; then yarn install --frozen-lockfile; \
-  elif [ -f package-lock.json ]; then npm ci; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm install --frozen-lockfile; \
-  else echo "No lockfile found." && exit 1; \
-  fi
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 # Build the application
 FROM base AS builder
 WORKDIR /app
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
@@ -29,7 +25,7 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+RUN bun run build
 
 # Production image
 FROM base AS runner
