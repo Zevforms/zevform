@@ -6,7 +6,14 @@
 
   <br />
 
-  <a href="https://zevform.com">Website</a> · <a href="https://zevform.com/pricing">Pricing</a> · <a href="https://docs.zevform.com">Docs</a>
+  <a href="https://zevform.com">Website</a> · <a href="https://zevform.com/pricing">Pricing</a> · <a href="https://docs.zevform.com">Docs</a> · <a href="./SELF_HOSTING.md">Self-Hosting</a> · <a href="./ROADMAP.md">Roadmap</a>
+
+  <br /><br />
+
+  <a href="https://github.com/Zevforms/zevform/actions/workflows/ci.yml"><img src="https://github.com/Zevforms/zevform/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0" /></a>
+  <a href="https://github.com/Zevforms/zevform/stargazers"><img src="https://img.shields.io/github/stars/Zevforms/zevform?style=flat" alt="GitHub stars" /></a>
+  <a href="https://github.com/Zevforms/zevform/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome" /></a>
 
   <br /><br />
 
@@ -44,13 +51,25 @@
 
 ## Getting Started
 
-### Prerequisites
+### Self-host with Docker (fastest)
+
+```bash
+git clone https://github.com/Zevforms/zevform.git
+cd zevform
+docker compose up -d
+```
+
+Open [http://localhost:3000](http://localhost:3000). Migrations run automatically. See [SELF_HOSTING.md](./SELF_HOSTING.md) for production configuration.
+
+### Local development
+
+#### Prerequisites
 
 - [Go](https://go.dev) 1.22+
 - [Bun](https://bun.sh)
 - PostgreSQL 15+
 
-### Backend
+#### Backend
 
 ```bash
 cd backend
@@ -59,7 +78,7 @@ psql "$DATABASE_URL" -f migrations/001_initial.sql   # apply migrations in order
 go run ./cmd/server
 ```
 
-### Frontend
+#### Frontend
 
 ```bash
 cd frontend
