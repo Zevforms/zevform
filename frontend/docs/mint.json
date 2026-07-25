@@ -1,0 +1,142 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Zevform",
+  "subdirectory": "docs",
+  "logo": {
+    "dark": "https://www.zevform.com/logo.svg",
+    "light": "https://www.zevform.com/logo.svg"
+  },
+  "favicon": "https://www.zevform.com/logo.svg",
+  "colors": {
+    "primary": "#18181b",
+    "light": "#f4f4f5",
+    "dark": "#18181b",
+    "anchors": {
+      "from": "#18181b",
+      "to": "#52525b"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Dashboard",
+      "url": "https://www.zevform.com/forms"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Get Started",
+    "url": "https://www.zevform.com/signup"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Community",
+      "icon": "discord",
+      "url": "https://discord.gg/PeaJKN4fMA"
+    },
+    {
+      "name": "Changelog",
+      "icon": "list",
+      "url": "changelog"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "concepts",
+        "changelog"
+      ]
+    },
+    {
+      "group": "Forms",
+      "pages": [
+        "forms/creating-forms",
+        "forms/question-types",
+        "forms/form-settings",
+        "forms/logic",
+        "forms/answer-piping",
+        "forms/themes"
+      ]
+    },
+    {
+      "group": "Templates",
+      "pages": [
+        "templates/overview",
+        "templates/categories"
+      ]
+    },
+    {
+      "group": "Responses",
+      "pages": [
+        "responses/viewing-responses",
+        "responses/exporting"
+      ]
+    },
+    {
+      "group": "Analytics",
+      "pages": [
+        "analytics/overview",
+        "analytics/ai-insights"
+      ]
+    },
+    {
+      "group": "Sharing",
+      "pages": [
+        "sharing/links",
+        "sharing/embedding",
+        "sharing/custom-domains"
+      ]
+    },
+    {
+      "group": "Integrations",
+      "pages": [
+        "integrations/overview",
+        "integrations/webhooks",
+        "integrations/google-sheets",
+        "integrations/notion",
+        "integrations/slack",
+        "integrations/discord",
+        "integrations/email-notifications"
+      ]
+    },
+    {
+      "group": "Workspace & Team",
+      "pages": [
+        "workspace/overview",
+        "workspace/members",
+        "workspace/api-keys"
+      ]
+    },
+    {
+      "group": "Billing",
+      "pages": [
+        "billing/plans",
+        "billing/credits"
+      ]
+    },
+    {
+      "group": "API Reference",
+      "pages": [
+        "api-reference/authentication",
+        "api-reference/forms",
+        "api-reference/responses",
+        "api-reference/submissions",
+        "api-reference/analytics",
+        "api-reference/webhooks",
+        "api-reference/domains",
+        "api-reference/workspace"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "x": "https://x.com/zevform",
+    "github": "https://github.com/Zevform"
+  }
+}

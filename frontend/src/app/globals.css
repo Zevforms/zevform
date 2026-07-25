@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Brand accent override.
+ * HeroUI's default accent is blue; we use black (white in dark mode).
+ * Change these two blocks to re-theme the entire app — every HeroUI
+ * component plus all `accent` utility classes derive from --accent
+ * (hover/soft/focus variants are color-mix'd automatically).
+ */
+:root,
+[data-theme='light'] {
+  --accent: var(--eclipse);
+  --accent-foreground: var(--snow);
+}
+
+.dark,
+[data-theme='dark'] {
+  --accent: var(--snow);
+  --accent-foreground: var(--eclipse);
+}
+
+/*
+ * Chart palette mapped to HeroUI v3 default theme colors.
+ * All other tokens come directly from @heroui/styles.
+ */
+@theme inline {
+  --font-sans: var(--font-roobert-fallback), "Helvetica Neue", Arial, sans-serif;
+  --color-chart-1: var(--accent);
+  --color-chart-2: var(--success);
+  --color-chart-3: var(--warning);
+  --color-chart-4: var(--danger);
+  --color-chart-5: var(--muted);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  svg,
+  img {
+    flex-shrink: 0;
+  }
+
+  pre,
+  code {
+    font-family: var(--font-mono);
+  }
+
+  /*
+   * HeroUI v3 default typography scale applied to base elements
+   * (mirrors the Typography component: .typography--h1 … body).
+   * Tailwind utility classes on an element still override these.
+   */
+  h1 {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h3 {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h4 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h5 {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  h6 {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+}

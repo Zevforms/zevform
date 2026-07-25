@@ -1,0 +1,114 @@
+---
+title: Workspace
+description: Manage your workspace and team members via the API.
+---
+
+# Workspace API
+
+Retrieve and update workspace details, and list team members.
+
+## Get Workspace
+
+```bash
+curl https://www.zevform.com/api/v1/workspace \
+  -H "Authorization: Bearer zev_your_api_key"
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "id": "ws_abc123",
+    "name": "My Company",
+    "slug": "my-company",
+    "icon": null,
+    "created_at": "2026-01-15T10:00:00Z",
+    "member_count": 5,
+    "form_count": 12
+  }
+}
+```
+
+## Update Workspace
+
+```bash
+curl -X PATCH https://www.zevform.com/api/v1/workspace \
+  -H "Authorization: Bearer zev_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "New Workspace Name",
+    "slug": "new-slug"
+  }'
+```
+
+### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `name` | string | Display name for the workspace |
+| `slug` | string | URL slug (lowercase, alphanumeric, hyphens). Must be unique. |
+
+### Response
+
+```json
+{
+  "data": {
+    "id": "ws_abc123",
+    "name": "New Workspace Name",
+    "slug": "new-slug",
+    "icon": null,
+    "created_at": "2026-01-15T10:00:00Z"
+  }
+}
+```
+
+---
+
+## Members
+
+### List Members
+
+```bash
+curl https://www.zevform.com/api/v1/workspace/members \
+  -H "Authorization: Bearer zev_your_api_key"
+```
+
+### Response
+
+```json
+{
+  "data": [
+    {
+      "id": "mem_001",
+      "user_id": "user_abc",
+      "role": "owner",
+      "joined_at": "2026-01-15T10:00:00Z",
+      "profile": {
+        "email": "owner@example.com",
+        "full_name": "Jane Doe",
+        "avatar_url": "https://..."
+      }
+    },
+    {
+      "id": "mem_002",
+      "user_id": "user_def",
+      "role": "member",
+      "joined_at": "2026-02-20T14:00:00Z",
+      "profile": {
+        "email": "member@example.com",
+        "full_name": "John Smith",
+        "avatar_url": null
+      }
+    }
+  ]
+}
+```
+
+### Member Roles
+
+| Role | Description |
+|------|-------------|
+| `owner` | Full access including billing and workspace deletion |
+| `admin` | Manage forms, members, and integrations |
+| `member` | Create and edit forms, view responses |
