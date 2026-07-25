@@ -246,9 +246,17 @@ func main() {
 		"*.zevform.com",
 		"http://localhost:3000",
 	}
+
+	rootHandler := mw.CORS(corsOrigins)(mux)
+	// Optional Prometheus metrics (METRICS_ENABLED=true).
+	if os.Getenv("METRICS_ENABLED") == "true" {
+		mux.Handle("GET /metrics", mw.MetricsHandler(db.DB))
+		rootHandler = mw.Metrics(rootHandler)
+	}
+
 	srv := &http.Server{
 		Addr:         fmt.Sprintf(":%d", cfg.Port),
-		Handler:      mw.CORS(corsOrigins)(mux),
+		Handler:      rootHandler,
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 30 * time.Second,
 		IdleTimeout:  60 * time.Second,
