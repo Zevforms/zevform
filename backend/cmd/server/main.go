@@ -33,6 +33,20 @@ func main() {
 	}
 	defer db.Close()
 
+	// Optional auto-migration (used by docker-compose / self-hosting).
+	if os.Getenv("AUTO_MIGRATE") == "true" {
+		dir := os.Getenv("MIGRATIONS_DIR")
+		if dir == "" {
+			dir = "/migrations"
+			if _, err := os.Stat(dir); err != nil {
+				dir = "migrations"
+			}
+		}
+		if err := db.Migrate(context.Background(), dir); err != nil {
+			log.Fatal("migrations:", err)
+		}
+	}
+
 	authService := auth.NewService(cfg.JWTSecret)
 	authMw := mw.NewAuthMiddleware(authService)
 	apiKeyMw := mw.NewAPIKeyMiddleware(db)
