@@ -1,0 +1,14 @@
+# Gitleaks configuration — extends default rules with allowlisted docs placeholders.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documentation placeholder API keys"
+regexes = [
+  '''(?i)(zf|zev)_your_api_key''',
+  '''YOUR_API_KEY''',
+]
+paths = [
+  '''frontend/docs/.*\.mdx''',
+  '''content/docs/.*\.mdx''',
+]
