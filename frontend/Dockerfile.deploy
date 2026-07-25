@@ -1,7 +1,7 @@
 # Thin deploy image — expects a prebuilt Next.js standalone output in ./.next.
 # Used by ../deploy.sh (built natively on the host with `bun run build` for speed).
 # CI/GitHub Actions still uses the full multi-stage Dockerfile.
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
