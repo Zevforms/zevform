@@ -1,0 +1,15 @@
+# Thin deploy image — expects a prebuilt linux/amd64 binary at ./dist/server.
+# Used by ../deploy.sh (cross-compiled natively on the host for speed).
+# CI/GitHub Actions still uses the full multi-stage Dockerfile.
+FROM alpine:3.21
+
+RUN apk --no-cache add ca-certificates tzdata curl
+COPY dist/server /bin/server
+COPY migrations /migrations
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=2 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+EXPOSE 8080
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["/bin/server"]

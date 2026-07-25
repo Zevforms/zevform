@@ -1,0 +1,11 @@
+node_modules
+.git
+.env
+.env.*
+*.log
+.DS_Store
+Dockerfile
+Dockerfile.*
+.dockerignore
+README.md
+docs

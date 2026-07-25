@@ -1,0 +1,100 @@
+---
+title: Forms
+description: Create, read, update, and delete forms via the API.
+---
+
+# Forms API
+
+Manage forms programmatically.
+
+## List Forms
+
+<ParamField path="GET" method="/api/v1/forms">
+  Returns all forms in the workspace associated with your API key.
+</ParamField>
+
+```bash
+curl https://www.zevform.com/api/v1/forms \
+  -H "Authorization: Bearer zev_your_api_key"
+```
+
+### Response
+
+```json
+{
+  "forms": [
+    {
+      "id": "form_abc123",
+      "title": "Customer Feedback",
+      "status": "published",
+      "response_count": 42,
+      "created_at": "2026-03-01T10:00:00Z",
+      "updated_at": "2026-03-15T14:30:00Z"
+    }
+  ]
+}
+```
+
+## Create Form
+
+```bash
+curl -X POST https://www.zevform.com/api/v1/forms \
+  -H "Authorization: Bearer zev_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "My New Form",
+    "questions": [
+      {
+        "type": "short_text",
+        "title": "What is your name?"
+      },
+      {
+        "type": "email",
+        "title": "Email address",
+        "required": true
+      },
+      {
+        "type": "rating",
+        "title": "How would you rate our service?"
+      }
+    ]
+  }'
+```
+
+### Response
+
+```json
+{
+  "id": "form_xyz789",
+  "title": "My New Form",
+  "status": "draft",
+  "questions": [...],
+  "created_at": "2026-03-27T10:00:00Z"
+}
+```
+
+## Get Form
+
+```bash
+curl https://www.zevform.com/api/v1/forms/form_abc123 \
+  -H "Authorization: Bearer zev_your_api_key"
+```
+
+## Update Form
+
+```bash
+curl -X PATCH https://www.zevform.com/api/v1/forms/form_abc123 \
+  -H "Authorization: Bearer zev_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Updated Title",
+    "status": "published"
+  }'
+```
+
+## Delete Form
+
+```bash
+curl -X DELETE https://www.zevform.com/api/v1/forms/form_abc123 \
+  -H "Authorization: Bearer zev_your_api_key"
+```
